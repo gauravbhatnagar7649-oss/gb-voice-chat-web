@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GB Voice Chat Room</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #09090d;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        /* Hide scrollbars while keeping scrollability */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Custom animations */
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(168, 85, 247, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0); }
+        }
+        .speaking-ring {
+            animation: pulse-ring 1.8s infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.6); opacity: 0; }
+            20% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+            80% { opacity: 1; transform: translateY(-140px) scale(1.2); }
+            100% { opacity: 0; transform: translateY(-200px) scale(0.8); }
+        }
+        .gift-float {
+            animation: floatUp 2.2s ease-out forwards;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .animate-slide-up {
+            animation: slideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="flex justify-center items-start min-h-screen bg-[#09090d]">
+
+    <!-- Main Mobile Phone Frame -->
+    <div id="app-frame" class="relative w-full max-w-[430px] min-h-screen h-[100dvh] bg-[#121218] overflow-hidden shadow-2xl flex flex-col border-x border-white/5">
+
+        <!-- Scrollable Screen Container -->
+        <div id="screens-container" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+            <!-- ==================== 1. HOME SCREEN ==================== -->
+            <section id="screen-home" class="screen-view p-4 space-y-4 animate-fade-in">
+                <!-- Promotional Banner Card -->
+                <div class="relative rounded-2xl overflow-hidden p-4 bg-gradient-to-r from-[#2c0b3a] via-[#4a104f] to-[#2c0b3a] border border-yellow-500/30 shadow-lg">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-yellow-500/20 rounded-full blur-2xl"></div>
+                    <div class="absolute -left-6 -bottom-6 w-28 h-28 bg-pink-500/20 rounded-full blur-2xl"></div>
+                    <div class="relative z-10 flex items-center gap-3.5">
+                        <!-- Gold Trophy Icon -->
+                        <div class="w-16 h-16 flex-shrink-0 rounded-2xl bg-gradient-to-br from-yellow-300 via-amber-500 to-yellow-700 flex items-center justify-center shadow-lg shadow-amber-500/30 border border-yellow-200/50">
+                            <i class="fa-solid fa-trophy text-3xl text-[#2c0b3a]"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-2 py-0.5 text-[10px] font-bold tracking-wider uppercase rounded-full bg-yellow-400/20 text-yellow-300 border border-yellow-400/30 mb-1">
+                                Monthly Event
+                            </span>
+                            <h2 class="text-sm font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-yellow-200 via-amber-400 to-yellow-200 leading-tight">
+                                MONTHLY TOP 1 SENDER
+                            </h2>
+                            <p class="text-lg font-black text-white leading-tight mt-0.5">
+                                ₹20,000 <span class="text-xs font-bold text-yellow-300">CASH REWARD</span>
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Banner Dots -->
+                    <div class="flex justify-center gap-1.5 mt-3">
+                        <span class="w-5 h-1.5 rounded-full bg-gradient-to-r from-purple-500 to-pink-500"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/25"></span>
+                    </div>
+                </div>
+
+                <!-- Horizontal Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+                    <button data-filter="all" class="filter-pill active flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-gradient-to-r from-purple-500 to-pink-500 text-white shadow-md shadow-purple-500/20 transition">
+                        <i class="fa-solid fa-fire"></i> All
+                    </button>
+                    <button data-filter="audio" class="filter-pill flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#1e1e2a] text-gray-300 border border-white/5 hover:border-purple-500/40 transition">
+                        <i class="fa-solid fa-microphone"></i> Audio
+                    </button>
+                    <button data-filter="video" class="filter-pill flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#1e1e2a] text-gray-300 border border-white/5 hover:border-purple-500/40 transition">
+                        <i class="fa-solid fa-video"></i> Video
+                    </button>
+                    <button data-filter="following" class="filter-pill flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap bg-[#1e1e2a] text-gray-300 border border-white/5 hover:border-purple-500/40 transition">
+                        <i class="fa-solid fa-star text-yellow-400"></i> Following
+                    </button>
+                </div>
+
+                <!-- 2-Column Grid of Audio/Party Rooms -->
+                <div id="rooms-grid" class="grid grid-cols-2 gap-3">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+
+            <!-- ==================== 2. REELS SCREEN ==================== -->
+            <section id="screen-reels" class="screen-view hidden h-full p-4 space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold">Reels</h2>
+                    <button onclick="showToast('Upload coming soon!')" class="px-3 py-1.5 rounded-full bg-[#1e1e2a] border border-white/10 text-xs font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-camera text-pink-400"></i> Create
+                    </button>
+                </div>
+
+                <!-- Vertical Reel Card -->
+                <div class="relative rounded-3xl overflow-hidden bg-gradient-to-b from-purple-900/60 via-[#1e1e2a] to-black border border-white/10 h-[560px] flex flex-col justify-between p-4 shadow-xl">
+                    <!-- Ambient background art -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(168,85,247,0.45),transparent_55%),radial-gradient(circle_at_80%_75%,rgba(236,72,153,0.4),transparent_55%)]"></div>
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div class="w-24 h-24 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+                            <i class="fa-solid fa-play text-3xl text-white ml-1"></i>
+                        </div>
+                    </div>
+
+                    <!-- Top badge -->
+                    <div class="relative z-10 flex items-center justify-between">
+                        <span class="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[11px] font-semibold border border-white/10">
+                            <i class="fa-solid fa-music text-pink-400 mr-1"></i> Trending Audio
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-pink-500/80 text-[10px] font-bold">LIVE CLIP</span>
+                    </div>
+
+                    <!-- Bottom overlay info + Right Action Buttons -->
+                    <div class="relative z-10 flex items-end justify-between gap-3">
+                        <div class="space-y-1.5 flex-1">
+                            <div class="flex items-center gap-2">
+                                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold text-sm border border-white/40">
+                                    G
+                                </div>
+                                <div>
+                                    <p class="text-sm font-bold leading-none">Gaurav <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-purple-500/40 ml-1">Host</span></p>
+                                    <p class="text-[11px] text-gray-300 mt-0.5">@124 • Jaipur</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-200 leading-relaxed">
+                                Late night karaoke vibes inside GB Voice Chat Room! Join the party tonight 🎤🔥 #GBVoice #PartyRoom
+                            </p>
+                        </div>
+
+                        <!-- Vertical action buttons -->
+                        <div class="flex flex-col items-center gap-4 pb-1">
+                            <button id="reel-like-btn" onclick="toggleReelLike()" class="flex flex-col items-center gap-1 group">
+                                <div class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/15 flex items-center justify-center transition group-active:scale-90">
+                                    <i id="reel-like-icon" class="fa-solid fa-heart text-lg text-white"></i>
+                                </div>
+                                <span id="reel-like-count" class="text-[11px] font-semibold">1.2k</span>
+                            </button>
+                            <button onclick="showToast('Comments opened (248 comments)')" class="flex flex-col items-center gap-1 group">
+                                <div class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/15 flex items-center justify-center transition group-active:scale-90">
+                                    <i class="fa-solid fa-comment-dots text-lg text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold">248</span>
+                            </button>
+                            <button onclick="showToast('Reel link copied!')" class="flex flex-col items-center gap-1 group">
+                                <div class="w-11 h-11 rounded-full bg-black/40 backdrop-blur-md border border-white/15 flex items-center justify-center transition group-active:scale-90">
+                                    <i class="fa-solid fa-share text-lg text-white"></i>
+                                </div>
+                                <span class="text-[11px] font-semibold">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 3. INBOX SCREEN ==================== -->
+            <section id="screen-inbox" class="screen-view hidden p-4 space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-bold">Inbox</h2>
+                    <button onclick="showToast('All notifications marked as read')" class="text-xs font-medium text-purple-400 hover:text-purple-300">
+                        Mark all read
+                    </button>
+                </div>
+
+                <!-- Quick Notification Categories -->
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div class="bg-[#1e1e2a] rounded-2xl p-3 text-center border border-white/5">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-pink-500/20 text-pink-400 flex items-center justify-center mb-1.5">
+                            <i class="fa-solid fa-heart"></i>
+                        </div>
+                        <p class="text-[11px] font-semibold">Likes</p>
+                        <p class="text-[10px] text-gray-400">12 new</p>
+                    </div>
+                    <div class="bg-[#1e1e2a] rounded-2xl p-3 text-center border border-white/5">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-1.5">
+                            <i class="fa-solid fa-user-plus"></i>
+                        </div>
+                        <p class="text-[11px] font-semibold">Followers</p>
+                        <p class="text-[10px] text-gray-400">5 new</p>
+                    </div>
+                    <div class="bg-[#1e1e2a] rounded-2xl p-3 text-center border border-white/5">
+                        <div class="w-10 h-10 mx-auto rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-1.5">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+                        <p class="text-[11px] font-semibold">Gifts</p>
+                        <p class="text-[10px] text-gray-400">25 new</p>
+                    </div>
+                </div>
+
+                <!-- Message List -->
+                <div class="space-y-2">
+                    <h3 class="text-xs font-semibold uppercase tracking-wider text-gray-400 px-1">Messages</h3>
+                    <div class="space-y-2" id="inbox-list">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 4. PROFILE / ME SCREEN ==================== -->
+            <section id="screen-me" class="screen-view hidden animate-fade-in">
+                <!-- Purple-to-Pink Gradient Header -->
+                <div class="relative bg-gradient-to-br from-purple-600 via-fuchsia-600 to-pink-600 px-5 pt-6 pb-8 rounded-b-3xl shadow-lg">
+                    <!-- Top right icons -->
+                    <div class="flex justify-end gap-3 mb-4">
+                        <button onclick="openInfoPopup('Edit Profile', 'Customize your avatar, display name, bio, and voice room intro.')" class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
+                            <i class="fa-solid fa-pen text-sm"></i>
+                        </button>
+                        <button onclick="openInfoPopup('Settings', 'Manage notifications, audio quality, privacy controls, and account security.')" class="w-9 h-9 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center hover:bg-white/25 transition">
+                            <i class="fa-solid fa-gear text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Profile Details -->
+                    <div class="flex items-center gap-4">
+                        <div class="w-20 h-20 rounded-full p-0.5 bg-gradient-to-tr from-yellow-300 via-pink-300 to-white shadow-xl flex-shrink-0">
+                            <img src="https://placehold.co/160x160/1e1e2a/ffffff?text=G" alt="Gaurav Avatar" class="w-full h-full rounded-full object-cover border-2 border-[#121218]">
+                        </div>
+                        <div class="space-y-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="text-xl font-extrabold tracking-tight">Gaurav</h2>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/80 border border-white/30">Lv.1</span>
+                            </div>
+                            <p class="text-xs text-white/80 font-medium">@124</p>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs text-white/90 font-mono">ID: 68717933</span>
+                                <button onclick="copyUserId()" title="Copy ID" class="text-white/80 hover:text-white active:scale-90 transition">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="pt-0.5">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-600/70 border border-blue-300/40 backdrop-blur-sm">
+                                    <i class="fa-solid fa-microphone-lines"></i> Host
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-4 -mt-4 space-y-4 pb-6">
+                    <!-- Stats Bar -->
+                    <div class="bg-[#1e1e2a] rounded-2xl p-4 grid grid-cols-5 gap-1 text-center border border-white/5 shadow-lg">
+                        <div>
+                            <p class="text-base font-bold">1</p>
+                            <p class="text-[10px] text-gray-400">Following</p>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold">2</p>
+                            <p class="text-[10px] text-gray-400">Followers</p>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold">1</p>
+                            <p class="text-[10px] text-gray-400">Friends</p>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold">0</p>
+                            <p class="text-[10px] text-gray-400">Posts</p>
+                        </div>
+                        <div>
+                            <p class="text-base font-bold">0</p>
+                            <p class="text-[10px] text-gray-400">Reels</p>
+                        </div>
+                    </div>
+
+                    <!-- CP Banner -->
+                    <button onclick="openInfoPopup('Find Your CP', 'Send a CP Gift to someone special in a voice room to form an exclusive couple bond!')" class="w-full bg-gradient-to-r from-[#3a1628] to-[#261429] border border-pink-500/30 rounded-2xl px-4 py-3.5 flex items-center justify-between hover:border-pink-400/60 transition active:scale-[0.99]">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-pink-500 to-rose-400 flex items-center justify-center shadow-md shadow-pink-500/30">
+                                <i class="fa-solid fa-heart text-white text-sm"></i>
+                            </div>
+                            <span class="text-sm font-medium text-pink-100">Find your CP — send a CP gift</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-xs text-pink-300"></i>
+                    </button>
+
+                    <!-- 4-Column Colorful Icon Grid -->
+                    <div class="bg-[#1e1e2a] rounded-3xl p-4 border border-white/5 shadow-lg">
+                        <div class="grid grid-cols-4 gap-y-5 gap-x-2 text-center" id="profile-menu-grid">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== FIXED BOTTOM NAVIGATION BAR ==================== -->
+        <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-[#16161f]/95 backdrop-blur-xl border-t border-white/10 px-3 py-2 flex items-center justify-around z-30">
+            <button data-nav="home" class="nav-btn flex flex-col items-center gap-1 text-purple-400 w-14 transition">
+                <i class="fa-solid fa-house text-lg"></i>
+                <span class="text-[10px] font-semibold">Home</span>
+            </button>
+            <button data-nav="reels" class="nav-btn flex flex-col items-center gap-1 text-gray-400 w-14 transition">
+                <i class="fa-solid fa-clapperboard text-lg"></i>
+                <span class="text-[10px] font-semibold">Reels</span>
+            </button>
+            <!-- Central Floating '+' Button -->
+            <button id="btn-open-create" class="-mt-5 w-14 h-14 rounded-2xl bg-gradient-to-tr from-orange-500 via-rose-500 to-pink-500 flex items-center justify-center shadow-lg shadow-pink-500/40 border-4 border-[#121218] active:scale-95 transition">
+                <i class="fa-solid fa-plus text-2xl text-white"></i>
+            </button>
+            <button data-nav="inbox" class="nav-btn relative flex flex-col items-center gap-1 text-gray-400 w-14 transition">
+                <i class="fa-solid fa-comment-dots text-lg"></i>
+                <span class="absolute -top-1 right-2 bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full leading-none border border-[#16161f]">42</span>
+                <span class="text-[10px] font-semibold">Inbox</span>
+            </button>
+            <button data-nav="me" class="nav-btn flex flex-col items-center gap-1 text-gray-400 w-14 transition">
+                <i class="fa-solid fa-user text-lg"></i>
+                <span class="text-[10px] font-semibold">Me</span>
+            </button>
+        </nav>
+
+        <!-- ==================== CREATE BOTTOM SHEET ==================== -->
+        <div id="create-sheet-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden flex items-end justify-center">
+            <div class="w-full max-w-[430px] bg-[#1e1e2a] rounded-t-3xl p-5 pb-8 border-t border-white/10 animate-slide-up space-y-4">
+                <div class="w-12 h-1.5 bg-white/20 rounded-full mx-auto"></div>
+                <div>
+                    <h3 class="text-xl font-bold">Create</h3>
+                    <p class="text-xs text-gray-400 mt-0.5">Go live, watch, or join a party</p>
+                </div>
+
+                <div class="space-y-3">
+                    <!-- Go Live -->
+                    <button onclick="closeCreateSheet(); openInfoPopup('Go Live', 'Live streaming setup is ready! Grant camera permission on mobile to broadcast to your followers.')" class="w-full bg-[#272736] hover:bg-[#2e2e40] border border-white/5 rounded-2xl p-4 flex items-center gap-4 text-left transition active:scale-[0.98]">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg shadow-orange-500/20 flex-shrink-0">
+                            <i class="fa-solid fa-video text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Go Live</p>
+                            <p class="text-xs text-gray-400">Start a live stream to your followers</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                    </button>
+
+                    <!-- Live Streams -->
+                    <button onclick="closeCreateSheet(); switchScreen('home')" class="w-full bg-[#272736] hover:bg-[#2e2e40] border border-white/5 rounded-2xl p-4 flex items-center gap-4 text-left transition active:scale-[0.98]">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center shadow-lg shadow-purple-500/20 flex-shrink-0">
+                            <i class="fa-solid fa-compass text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Live Streams</p>
+                            <p class="text-xs text-gray-400">Watch live streams from creators</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                    </button>
+
+                    <!-- Party Rooms -->
+                    <button onclick="closeCreateSheet(); openCreateRoomModal()" class="w-full bg-[#272736] hover:bg-[#2e2e40] border border-white/5 rounded-2xl p-4 flex items-center gap-4 text-left transition active:scale-[0.98]">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 flex-shrink-0">
+                            <i class="fa-solid fa-door-open text-xl text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Party Rooms</p>
+                            <p class="text-xs text-gray-400">Audio & video rooms with friends</p>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-500 text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== CREATE CUSTOM PARTY ROOM MODAL ==================== -->
+        <div id="create-room-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="w-full max-w-[380px] bg-[#1e1e2a] rounded-3xl p-5 border border-white/10 shadow-2xl space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold">Create Party Room</h3>
+                    <button onclick="closeCreateRoomModal()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+                <div class="space-y-3">
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1">Room Title</label>
+                        <input id="new-room-title" type="text" placeholder="e.g. Jaipur Midnight Vibes" class="w-full bg-[#121218] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1">Room Type</label>
+                        <select id="new-room-type" class="w-full bg-[#121218] border border-white/10 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-purple-500">
+                            <option value="audio">Audio Party (8 Seats)</option>
+                            <option value="video">Video Party (12 Seats)</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="createAndEnterRoom()" class="w-full py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-95 active:scale-[0.98] transition shadow-lg shadow-purple-500/25">
+                    Create & Enter Room
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== VOICE PARTY ROOM FULLSCREEN OVERLAY ==================== -->
+        <div id="voice-room-screen" class="fixed inset-0 z-50 hidden flex justify-center bg-[#09090d]">
+            <div class="relative w-full max-w-[430px] h-full bg-gradient-to-b from-[#2b1042] via-[#171226] to-[#0f0f17] flex flex-col overflow-hidden">
+                <!-- Floating Gift Animation Container -->
+                <div id="gift-animation-layer" class="pointer-events-none fixed inset-0 z-50 flex items-center justify-center overflow-hidden"></div>
+
+                <!-- Room Header -->
+                <div class="p-4 flex items-center justify-between border-b border-white/10 bg-black/20 backdrop-blur-md">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-500 to-pink-500 flex items-center justify-center font-bold shadow-md flex-shrink-0">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 id="vr-title" class="text-sm font-bold truncate">CS Official Room</h3>
+                            <p id="vr-meta" class="text-[11px] text-purple-200/80">ID: 884210 • 5/8 Seats</p>
+                        </div>
+                    </div>
+                    <button onclick="leaveVoiceRoom()" class="px-3 py-1.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30 text-xs font-semibold hover:bg-red-500/30 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i> Leave
+                    </button>
+                </div>
+
+                <!-- Mic Seats Grid (Host + 8 Seats) -->
+                <div class="p-4 space-y-5 flex-shrink-0">
+                    <!-- Host Seat -->
+                    <div class="flex justify-center">
+                        <div class="flex flex-col items-center">
+                            <div class="relative w-16 h-16 rounded-full bg-gradient-to-tr from-yellow-400 to-pink-500 p-0.5 speaking-ring">
+                                <div class="w-full h-full rounded-full bg-[#1e1e2a] flex items-center justify-center text-xl font-bold">
+                                    👑
+                                </div>
+                                <span class="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-500 to-amber-500 text-black text-[9px] font-extrabold px-2 py-0.5 rounded-full">HOST</span>
+                            </div>
+                            <span class="text-[11px] font-semibold mt-2 text-yellow-200">Gaurav</span>
+                        </div>
+                    </div>
+
+                    <!-- 8 Guest Mic Seats -->
+                    <div class="grid grid-cols-4 gap-y-4 gap-x-2" id="vr-seats-grid">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Live Simulated Chat Area -->
+                <div class="flex-1 overflow-y-auto no-scrollbar px-4 py-2 space-y-2" id="vr-chat-messages">
+                    <!-- Populated via JS -->
+                </div>
+
+                <!-- Room Bottom Controls -->
+                <div class="p-3 bg-black/40 backdrop-blur-md border-t border-white/10 flex items-center gap-2">
+                    <form onsubmit="sendChatMessage(event)" class="flex-1 flex items-center bg-white/10 rounded-full px-3 py-2 border border-white/10">
+                        <input id="vr-chat-input" type="text" placeholder="Say something..." class="bg-transparent text-xs text-white placeholder-gray-400 flex-1 focus:outline-none">
+                        <button type="submit" class="text-purple-400 hover:text-purple-300 pl-2">
+                            <i class="fa-solid fa-paper-plane text-xs"></i>
+                        </button>
+                    </form>
+                    <button id="vr-mic-btn" onclick="toggleMic()" class="w-10 h-10 rounded-full bg-purple-500/30 border border-purple-400/50 text-white flex items-center justify-center transition active:scale-90" title="Mute/Unmute Mic">
+                        <i id="vr-mic-icon" class="fa-solid fa-microphone text-sm"></i>
+                    </button>
+                    <button onclick="sendVirtualGift()" class="w-10 h-10 rounded-full bg-gradient-to-tr from-pink-500 to-amber-400 text-white flex items-center justify-center shadow-lg shadow-pink-500/30 transition active:scale-90" title="Send Gift">
+                        <i class="fa-solid fa-gift text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== MY WALLET MODAL ==================== -->
+        <div id="wallet-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="w-full max-w-[380px] bg-[#1e1e2a] rounded-3xl p-5 border border-white/10 shadow-2xl space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-wallet text-amber-400"></i> My Wallet
+                    </h3>
+                    <button onclick="closeModal('wallet-modal')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+
+                <!-- Balance Card -->
+                <div class="rounded-2xl p-4 bg-gradient-to-r from-amber-500/20 via-yellow-500/10 to-orange-500/20 border border-amber-400/30 text-center">
+                    <p class="text-xs text-amber-200/80">Available Balance</p>
+                    <p id="wallet-balance" class="text-3xl font-black text-amber-400 mt-1">5,000 <span class="text-sm font-bold">Coins</span></p>
+                </div>
+
+                <!-- Tabs -->
+                <div class="grid grid-cols-2 gap-2 bg-[#121218] p-1 rounded-xl">
+                    <button id="tab-recharge" onclick="switchWalletTab('recharge')" class="py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-500 to-pink-500 text-white">Recharge</button>
+                    <button id="tab-history" onclick="switchWalletTab('history')" class="py-1.5 rounded-lg text-xs font-bold text-gray-400">History</button>
+                </div>
+
+                <!-- Recharge View -->
+                <div id="wallet-recharge-view" class="grid grid-cols-2 gap-2.5">
+                    <button onclick="addCoins(500)" class="p-3 rounded-xl bg-[#272736] border border-white/5 hover:border-amber-400/50 transition text-center">
+                        <p class="text-sm font-bold text-amber-300">🪙 500</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">₹49</p>
+                    </button>
+                    <button onclick="addCoins(1200)" class="p-3 rounded-xl bg-[#272736] border border-white/5 hover:border-amber-400/50 transition text-center">
+                        <p class="text-sm font-bold text-amber-300">🪙 1,200</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">₹99</p>
+                    </button>
+                    <button onclick="addCoins(3000)" class="p-3 rounded-xl bg-[#272736] border border-white/5 hover:border-amber-400/50 transition text-center">
+                        <p class="text-sm font-bold text-amber-300">🪙 3,000</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">₹249</p>
+                    </button>
+                    <button onclick="addCoins(10000)" class="p-3 rounded-xl bg-[#272736] border border-white/5 hover:border-amber-400/50 transition text-center">
+                        <p class="text-sm font-bold text-amber-300">🪙 10,000</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">₹799</p>
+                    </button>
+                </div>
+
+                <!-- History View -->
+                <div id="wallet-history-view" class="hidden space-y-2 max-h-40 overflow-y-auto no-scrollbar">
+                    <div class="flex justify-between items-center bg-[#272736] px-3 py-2.5 rounded-xl text-xs">
+                        <span>Sent Rose Gift</span>
+                        <span class="text-red-400 font-bold">-100</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-[#272736] px-3 py-2.5 rounded-xl text-xs">
+                        <span>Monthly Bonus</span>
+                        <span class="text-emerald-400 font-bold">+1,000</span>
+                    </div>
+                    <div class="flex justify-between items-center bg-[#272736] px-3 py-2.5 rounded-xl text-xs">
+                        <span>Coin Recharge</span>
+                        <span class="text-emerald-400 font-bold">+4,100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== LEADERBOARDS MODAL ==================== -->
+        <div id="leaderboard-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="w-full max-w-[380px] bg-[#1e1e2a] rounded-3xl p-5 border border-white/10 shadow-2xl space-y-4 animate-fade-in">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-lg font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-trophy text-yellow-400"></i> Top Senders
+                    </h3>
+                    <button onclick="closeModal('leaderboard-modal')" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-r from-yellow-500/20 to-transparent border border-yellow-500/30">
+                        <span class="w-6 text-center font-black text-yellow-400">1</span>
+                        <div class="w-9 h-9 rounded-full bg-yellow-500/30 flex items-center justify-center font-bold text-sm">👑</div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">CS Jenny</p>
+                            <p class="text-[10px] text-gray-400">Lv.18 • Top Sender</p>
+                        </div>
+                        <span class="text-xs font-bold text-yellow-300">185k 🪙</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#272736] border border-white/5">
+                        <span class="w-6 text-center font-black text-gray-300">2</span>
+                        <div class="w-9 h-9 rounded-full bg-purple-500/30 flex items-center justify-center font-bold text-sm">R</div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Raj Jaipur</p>
+                            <p class="text-[10px] text-gray-400">Lv.12</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-200">142k 🪙</span>
+                    </div>
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#272736] border border-white/5">
+                        <span class="w-6 text-center font-black text-amber-600">3</span>
+                        <div class="w-9 h-9 rounded-full bg-pink-500/30 flex items-center justify-center font-bold text-sm">A</div>
+                        <div class="flex-1">
+                            <p class="text-sm font-bold">Aarav</p>
+                            <p class="text-[10px] text-gray-400">Lv.9</p>
+                        </div>
+                        <span class="text-xs font-bold text-gray-200">98k 🪙</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== GENERIC INFO POPUP MODAL ==================== -->
+        <div id="info-popup-modal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+            <div class="w-full max-w-[340px] bg-[#1e1e2a] rounded-3xl p-5 border border-white/10 shadow-2xl text-center space-y-3 animate-fade-in">
+                <h3 id="info-popup-title" class="text-lg font-bold">Title</h3>
+                <p id="info-popup-desc" class="text-xs text-gray-300 leading-relaxed">Description</p>
+                <button onclick="closeModal('info-popup-modal')" class="w-full py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-purple-500 to-pink-500 mt-2">
+                    Got it
+                </button>
+            </div>
+        </div>
+
+        <!-- ==================== TOAST NOTIFICATION ==================== -->
+        <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[#272736] border border-purple-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-2xl z-[60] hidden whitespace-nowrap animate-fade-in">
+        </div>
+
+    </div>
+
+    <script>
+        // ==================== DATA & STATE ====================
+        let roomsData = [
+            {
+                id: 1,
+                title: "CS Official Room",
+                type: "audio",
+                seats: "1/12",
+                host: "CS Jenny",
+                following: true,
+                gradient: "from-purple-700 via-fuchsia-800 to-indigo-900",
+                icon: "fa-headset"
+            },
+            {
+                id: 2,
+                title: "Gaurav's Party",
+                type: "audio",
+                seats: "5/8",
+                host: "Gaurav",
+                following: true,
+                gradient: "from-pink-600 via-rose-700 to-purple-900",
+                icon: "fa-music"
+            },
+            {
+                id: 3,
+                title: "Jaipur Music Night",
+                type: "video",
+                seats: "7/12",
+                host: "Raj Jaipur",
+                following: false,
+                gradient: "from-amber-600 via-orange-700 to-rose-900",
+                icon: "fa-guitar"
+            },
+            {
+                id: 4,
+                title: "Late Night Chill",
+                type: "audio",
+                seats: "3/8",
+                host: "Aarav",
+                following: false,
+                gradient: "from-cyan-700 via-blue-800 to-indigo-950",
+                icon: "fa-moon"
+            }
+        ];
+
+        const profileMenuItems = [
+            { name: "My Wallet", icon: "fa-wallet", bg: "from-amber-500 to-yellow-600", action: "wallet" },
+            { name: "Transfer Coins", icon: "fa-paper-plane", bg: "from-cyan-500 to-blue-600" },
+            { name: "Rewards", icon: "fa-trophy", bg: "from-yellow-500 to-amber-600" },
+            { name: "Withdrawal", icon: "fa-money-bill-transfer", bg: "from-emerald-500 to-teal-600" },
+            { name: "Analytics", icon: "fa-chart-column", bg: "from-indigo-500 to-blue-600" },
+            { name: "My Level", icon: "fa-medal", bg: "from-purple-500 to-violet-600" },
+            { name: "Leaderboards", icon: "fa-ranking-star", bg: "from-sky-500 to-cyan-600", action: "leaderboard" },
+            { name: "Events", icon: "fa-wand-magic-sparkles", bg: "from-orange-500 to-amber-600" },
+            { name: "Tournaments", icon: "fa-shield-halved", bg: "from-yellow-600 to-orange-600" },
+            { name: "Refer Friend", icon: "fa-gift", bg: "from-pink-500 to-rose-600" },
+            { name: "My CP", icon: "fa-heart", bg: "from-rose-500 to-pink-600" },
+            { name: "Family", icon: "fa-users", bg: "from-amber-600 to-yellow-700" }
+        ];
+
+        const inboxMessages = [
+            { name: "CS Jenny", msg: "Welcome to GB Voice Chat Room! 🎤", time: "2m", unread: 2, color: "from-purple-500 to-pink-500" },
+            { name: "System Notice", msg: "Monthly Top 1 Sender event is live!", time: "1h", unread: 1, color: "from-amber-500 to-orange-500" },
+            { name: "Raj Jaipur", msg: "Join Jaipur Music Night at 10 PM", time: "3h", unread: 0, color: "from-cyan-500 to-blue-500" },
+            { name: "Aarav", msg: "Sent you a Rose gift 🌹", time: "1d", unread: 0, color: "from-rose-500 to-pink-600" }
+        ];
+
+        let walletBalance = 5000;
+        let micMuted = false;
+        let reelLiked = false;
+        let reelLikes = 1200;
+
+        // ==================== INITIALIZATION ====================
+        function initApp() {
+            renderRooms("all");
+            renderProfileMenu();
+            renderInbox();
+            setupFilters();
+            setupNavigation();
+        }
+
+        // ==================== NAVIGATION ====================
+        function setupNavigation() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    switchScreen(btn.dataset.nav);
+                });
+            });
+
+            document.getElementById('btn-open-create').addEventListener('click', () => {
+                document.getElementById('create-sheet-overlay').classList.remove('hidden');
+            });
+
+            document.getElementById('create-sheet-overlay').addEventListener('click', (e) => {
+                if (e.target.id === 'create-sheet-overlay') closeCreateSheet();
+            });
+        }
+
+        function switchScreen(screenName) {
+            document.querySelectorAll('.screen-view').forEach(s => s.classList.add('hidden'));
+            const target = document.getElementById(`screen-${screenName}`);
+            if (target) target.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === screenName) {
+                    btn.classList.remove('text-gray-400');
+                    btn.classList.add('text-purple-400');
+                } else {
+                    btn.classList.add('text-gray-400');
+                    btn.classList.remove('text-purple-400');
+                }
+            });
+            document.getElementById('screens-container').scrollTop = 0;
+        }
+
+        function closeCreateSheet() {
+            document.getElementById('create-sheet-overlay').classList.add('hidden');
+        }
+
+        // ==================== HOME ROOMS & FILTERS ====================
+        function setupFilters() {
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                pill.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-pill').forEach(p => {
+                        p.classList.remove('bg-gradient-to-r', 'from-purple-500', 'to-pink-500', 'text-white', 'shadow-md');
+                        p.classList.add('bg-[#1e1e2a]', 'text-gray-300', 'border', 'border-white/5');
+                    });
+                    pill.classList.add('bg-gradient-to-r', 'from-purple-500', 'to-pink-500', 'text-white', 'shadow-md');
+                    pill.classList.remove('bg-[#1e1e2a]', 'text-gray-300', 'border', 'border-white/5');
+                    renderRooms(pill.dataset.filter);
+                });
+            });
+        }
+
+        function renderRooms(filter) {
+            const grid = document.getElementById('rooms-grid');
+            const filtered = roomsData.filter(room => {
+                if (filter === 'all') return true;
+                if (filter === 'following') return room.following;
+                return room.type === filter;
+            });
+
+            grid.innerHTML = filtered.map(room => `
+                <div onclick="openVoiceRoom(${room.id})" class="group relative rounded-2xl overflow-hidden bg-gradient-to-br ${room.gradient} p-3 h-48 flex flex-col justify-between border border-white/10 shadow-lg cursor-pointer active:scale-[0.97] transition">
+                    <div class="absolute inset-0 bg-black/15 group-hover:bg-black/5 transition"></div>
+                    <!-- Top badges -->
+                    <div class="relative z-10 flex items-center justify-between gap-1">
+                        <span class="px-2 py-0.5 rounded-full bg-purple-600/80 backdrop-blur-md text-[10px] font-bold flex items-center gap-1 border border-white/15">
+                            <i class="fa-solid ${room.type === 'video' ? 'fa-video' : 'fa-microphone'} text-[9px]"></i>
+                            ${room.type === 'video' ? 'Video' : 'Audio'}
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-md text-[10px] font-semibold">
+                            ${room.seats}
+                        </span>
+                    </div>
+                    <!-- Center Emblem -->
+                    <div class="relative z-10 flex items-center justify-center my-auto">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-md flex items-center justify-center border border-white/20">
+                            <i class="fa-solid ${room.icon} text-xl text-white"></i>
+                        </div>
+                    </div>
+                    <!-- Room Title -->
+                    <div class="relative z-10">
+                        <p class="text-sm font-bold leading-tight truncate">${room.title}</p>
+                        <p class="text-[10px] text-white/75 truncate">Host: ${room.host}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== VOICE PARTY ROOM ====================
+        function openVoiceRoom(roomId) {
+            const room = roomsData.find(r => r.id === roomId) || roomsData[0];
+            document.getElementById('vr-title').textContent = room.title;
+            document.getElementById('vr-meta').textContent = `Host: ${room.host} • ${room.seats} Seats`;
+
+            // Render 8 guest seats
+            const seatUsers = ["Jenny", "Raj", "Aarav", "", "Neha", "", "", ""];
+            document.getElementById('vr-seats-grid').innerHTML = seatUsers.map((user, idx) => `
+                <div class="flex flex-col items-center">
+                    <div class="w-12 h-12 rounded-full ${user ? 'bg-gradient-to-tr from-purple-500/40 to-pink-500/40 border border-purple-300/40' : 'bg-white/5 border border-dashed border-white/20'} flex items-center justify-center text-sm font-bold">
+                        ${user ? user.charAt(0) : '<i class="fa-solid fa-couch text-white/30 text-xs"></i>'}
+                    </div>
+                    <span class="text-[10px] text-gray-300 mt-1.5">${user || 'Seat ' + (idx + 1)}</span>
+                </div>
+            `).join('');
+
+            // Seed chat
+            const chatBox = document.getElementById('vr-chat-messages');
+            chatBox.innerHTML = `
+                <div class="bg-purple-500/20 border border-purple-400/20 rounded-xl px-3 py-1.5 text-[11px] text-purple-100">
+                    Welcome to <strong>${room.title}</strong>! Please follow community guidelines.
+                </div>
+                <div class="bg-black/30 rounded-xl px-3 py-1.5 text-xs w-fit max-w-[85%]">
+                    <span class="text-pink-400 font-bold">CS Jenny:</span> Hey everyone! Glad you joined 🎶
+                </div>
+                <div class="bg-black/30 rounded-xl px-3 py-1.5 text-xs w-fit max-w-[85%]">
+                    <span class="text-cyan-400 font-bold">Raj:</span> Hello Jaipur! Amazing vibe today 🔥
+                </div>
+            `;
+
+            document.getElementById('voice-room-screen').classList.remove('hidden');
+        }
+
+        function leaveVoiceRoom() {
+            document.getElementById('voice-room-screen').classList.add('hidden');
+        }
+
+        function toggleMic() {
+            micMuted = !micMuted;
+            const btn = document.getElementById('vr-mic-btn');
+            const icon = document.getElementById('vr-mic-icon');
+            if (micMuted) {
+                btn.classList.replace('bg-purple-500/30', 'bg-red-500/30');
+                icon.className = 'fa-solid fa-microphone-slash text-sm text-red-300';
+                showToast('Microphone muted');
+            } else {
+                btn.classList.replace('bg-red-500/30', 'bg-purple-500/30');
+                icon.className = 'fa-solid fa-microphone text-sm text-white';
+                showToast('Microphone active');
+            }
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('vr-chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+            const chatBox = document.getElementById('vr-chat-messages');
+            const el = document.createElement('div');
+            el.className = 'bg-black/30 rounded-xl px-3 py-1.5 text-xs w-fit max-w-[85%]';
+            el.innerHTML = `<span class="text-amber-400 font-bold">Gaurav:</span> ${escapeHtml(msg)}`;
+            chatBox.appendChild(el);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            input.value = '';
+        }
+
+        function sendVirtualGift() {
+            const gifts = ['🌹', '🎁', '💎', '👑', '🚀'];
+            const gift = gifts[Math.floor(Math.random() * gifts.length)];
+            const layer = document.getElementById('gift-animation-layer');
+            const el = document.createElement('div');
+            el.className = 'text-6xl gift-float absolute';
+            el.textContent = gift;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 2200);
+
+            const chatBox = document.getElementById('vr-chat-messages');
+            const msgEl = document.createElement('div');
+            msgEl.className = 'bg-gradient-to-r from-pink-500/30 to-amber-500/20 border border-pink-400/30 rounded-xl px-3 py-1.5 text-xs w-fit';
+            msgEl.innerHTML = `<span class="text-yellow-300 font-bold">Gaurav</span> sent a ${gift} gift!`;
+            chatBox.appendChild(msgEl);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // ==================== CREATE ROOM MODAL ====================
+        function openCreateRoomModal() {
+            document.getElementById('create-room-modal').classList.remove('hidden');
+        }
+        function closeCreateRoomModal() {
+            document.getElementById('create-room-modal').classList.add('hidden');
+        }
+        function createAndEnterRoom() {
+            const title = document.getElementById('new-room-title').value.trim() || "Gaurav's New Party";
+            const type = document.getElementById('new-room-type').value;
+            const newRoom = {
+                id: Date.now(),
+                title: title,
+                type: type,
+                seats: type === 'audio' ? "1/8" : "1/12",
+                host: "Gaurav",
+                following: true,
+                gradient: "from-violet-600 via-fuchsia-700 to-pink-800",
+                icon: type === 'audio' ? "fa-microphone-lines" : "fa-video"
+            };
+            roomsData.unshift(newRoom);
+            renderRooms('all');
+            closeCreateRoomModal();
+            openVoiceRoom(newRoom.id);
+            document.getElementById('new-room-title').value = '';
+        }
+
+        // ==================== PROFILE & MODALS ====================
+        function renderProfileMenu() {
+            const grid = document.getElementById('profile-menu-grid');
+            grid.innerHTML = profileMenuItems.map(item => `
+                <button onclick="handleProfileAction('${item.action || 'info'}', '${item.name}')" class="flex flex-col items-center gap-2 group active:scale-95 transition">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.bg} flex items-center justify-center shadow-md group-hover:brightness-110 transition">
+                        <i class="fa-solid ${item.icon} text-lg text-white"></i>
+                    </div>
+                    <span class="text-[11px] font-medium text-gray-200 leading-tight">${item.name}</span>
+                </button>
+            `).join('');
+        }
+
+        function handleProfileAction(action, name) {
+            if (action === 'wallet') {
+                document.getElementById('wallet-modal').classList.remove('hidden');
+            } else if (action === 'leaderboard') {
+                document.getElementById('leaderboard-modal').classList.remove('hidden');
+            } else {
+                openInfoPopup(name, `Explore your ${name} dashboard, track rewards, and unlock exclusive GB Voice Chat Room perks.`);
+            }
+        }
+
+        function renderInbox() {
+            document.getElementById('inbox-list').innerHTML = inboxMessages.map(m => `
+                <div onclick="showToast('Opening chat with ${m.name}')" class="flex items-center gap-3 p-3 rounded-2xl bg-[#1e1e2a] border border-white/5 hover:border-purple-500/30 cursor-pointer transition">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-tr ${m.color} flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        ${m.name.charAt(0)}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex justify-between items-center">
+                            <p class="text-sm font-bold truncate">${m.name}</p>
+                            <span class="text-[10px] text-gray-400">${m.time}</span>
+                        </div>
+                        <p class="text-xs text-gray-400 truncate mt-0.5">${m.msg}</p>
+                    </div>
+                    ${m.unread > 0 ? `<span class="w-5 h-5 rounded-full bg-pink-500 text-[10px] font-bold flex items-center justify-center flex-shrink-0">${m.unread}</span>` : ''}
+                </div>
+            `).join('');
+        }
+
+        function copyUserId() {
+            const temp = document.createElement('input');
+            temp.value = '68717933';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('ID 68717933 copied to clipboard!');
+        }
+
+        // ==================== WALLET LOGIC ====================
+        function switchWalletTab(tab) {
+            const rView = document.getElementById('wallet-recharge-view');
+            const hView = document.getElementById('wallet-history-view');
+            const rTab = document.getElementById('tab-recharge');
+            const hTab = document.getElementById('tab-history');
+
+            if (tab === 'recharge') {
+                rView.classList.remove('hidden');
+                hView.classList.add('hidden');
+                rTab.className = 'py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-500 to-pink-500 text-white';
+                hTab.className = 'py-1.5 rounded-lg text-xs font-bold text-gray-400';
+            } else {
+                rView.classList.add('hidden');
+                hView.classList.remove('hidden');
+                hTab.className = 'py-1.5 rounded-lg text-xs font-bold bg-gradient-to-r from-purple-500 to-pink-500 text-white';
+                rTab.className = 'py-1.5 rounded-lg text-xs font-bold text-gray-400';
+            }
+        }
+
+        function addCoins(amount) {
+            walletBalance += amount;
+            document.getElementById('wallet-balance').innerHTML = `${walletBalance.toLocaleString()} <span class="text-sm font-bold">Coins</span>`;
+            showToast(`+${amount.toLocaleString()} Coins added!`);
+        }
+
+        // ==================== REELS LOGIC ====================
+        function toggleReelLike() {
+            reelLiked = !reelLiked;
+            const icon = document.getElementById('reel-like-icon');
+            const count = document.getElementById('reel-like-count');
+            if (reelLiked) {
+                reelLikes++;
+                icon.classList.add('text-pink-500');
+                icon.classList.remove('text-white');
+            } else {
+                reelLikes--;
+                icon.classList.remove('text-pink-500');
+                icon.classList.add('text-white');
+            }
+            count.textContent = (reelLikes / 1000).toFixed(1) + 'k';
+        }
+
+        // ==================== HELPERS ====================
+        function openInfoPopup(title, desc) {
+            document.getElementById('info-popup-title').textContent = title;
+            document.getElementById('info-popup-desc').textContent = desc;
+            document.getElementById('info-popup-modal').classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Start app
+        initApp();
+    </script>
+</body>
+</html>
